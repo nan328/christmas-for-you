@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas — 一封雪夜的信</title>
+<meta name="description" content="外面没有下雪，所以把雪下进了这封信里。一份圣诞祝福，来自南。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+SC:wght@200;300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f2f5ff;--muted:rgba(226,235,255,.74);--gold:#e6c887;--rose:#f0b7c4;--deep:#04081a;--line:rgba(230,200,135,.38)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--deep);color:var(--ink);font-family:"Noto Serif SC",serif;overflow-x:hidden}
+::selection{background:rgba(230,200,135,.4);color:#fff}
+::-webkit-scrollbar{width:9px}::-webkit-scrollbar-track{background:#060b22}
+::-webkit-scrollbar-thumb{background:linear-gradient(#33509c,#e6c887);border-radius:99px}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:60;background:linear-gradient(90deg,#7dd3fc,var(--gold),var(--rose))}
+#snow{position:fixed;inset:0;z-index:34;pointer-events:none}
+#glow{position:fixed;width:520px;height:520px;border-radius:50%;z-index:33;pointer-events:none;transform:translate(-50%,-50%);
+ background:radial-gradient(circle,rgba(230,200,135,.13),transparent 65%);mix-blend-mode:screen}
+.grain{position:fixed;inset:0;z-index:35;pointer-events:none;opacity:.055;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.85'/%3E%3C/svg%3E")}
+.vignette{position:fixed;inset:0;z-index:32;pointer-events:none;background:radial-gradient(ellipse at center,transparent 50%,rgba(1,3,12,.6) 100%)}
+.bar{position:fixed;left:0;right:0;height:7vh;background:#000;z-index:50;transition:transform 1.6s cubic-bezier(.7,0,.2,1)}
+.bar.top{top:0}.bar.bottom{bottom:0}
+body.open .bar.top{transform:translateY(-101%)}body.open .bar.bottom{transform:translateY(101%)}
+#loader{position:fixed;inset:0;z-index:70;background:#02040f;display:flex;flex-direction:column;gap:1.2rem;align-items:center;justify-content:center;transition:opacity 1s ease}
+#loader.done{opacity:0;pointer-events:none}
+#loader .flake{font-size:2rem;color:var(--gold);animation:spin 3.2s linear infinite}
+#loader p{letter-spacing:.5em;text-indent:.5em;font-size:.75rem;color:var(--muted)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* nav dots */
+nav{position:fixed;right:1.3rem;top:50%;transform:translateY(-50%);z-index:45;display:flex;flex-direction:column;gap:1rem}
+nav a{width:8px;height:8px;border-radius:50%;border:1px solid rgba(255,255,255,.55);transition:.4s;position:relative}
+nav a.on{background:var(--gold);border-color:var(--gold);box-shadow:0 0 12px var(--gold);transform:scale(1.35)}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.hero-bg{position:absolute;inset:-12% 0;background:url('hero.webp') center/cover no-repeat;will-change:transform}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,6,22,.55),rgba(3,6,22,.12) 38%,rgba(4,8,26,.28) 68%,var(--deep) 100%)}
+.hero-inner{position:relative;z-index:5;padding:7rem 1.5rem 9rem;max-width:960px}
+.eyebrow{font-family:"Cormorant Garamond",serif;letter-spacing:.6em;text-indent:.6em;font-size:.8rem;color:var(--gold);text-transform:uppercase}
+h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(3.4rem,11vw,8.2rem);line-height:1.02;margin:1.2rem 0 .5rem;
+ text-shadow:0 10px 60px rgba(0,0,0,.65)}
+h1 .word{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}
+h1 .word>span{display:inline-block;transform:translateY(110%)}
+h1 em{font-style:italic;background:linear-gradient(180deg,#fff8e2,#e6c887);-webkit-background-clip:text;background-clip:text;color:transparent}
+.zh{font-weight:200;font-size:clamp(1.1rem,3vw,1.5rem);letter-spacing:.65em;text-indent:.65em;text-shadow:0 4px 30px rgba(0,0,0,.8)}
+.rule{display:flex;align-items:center;gap:1rem;justify-content:center;margin:2.2rem auto;max-width:440px}
+.rule::before,.rule::after{content:"";height:1px;flex:1}
+.rule::before{background:linear-gradient(90deg,transparent,var(--line))}
+.rule::after{background:linear-gradient(90deg,var(--line),transparent)}
+.rule span{color:var(--gold)}
+.motto{font-weight:200;line-height:2.15;font-size:clamp(1rem,2.5vw,1.22rem);color:#e7eeff;text-shadow:0 4px 26px rgba(0,0,0,.85)}
+.cta{display:inline-block;margin-top:2.6rem;padding:.95rem 2.6rem;border:1px solid var(--line);border-radius:99px;color:var(--ink);
+ text-decoration:none;letter-spacing:.35em;text-indent:.35em;font-size:.85rem;background:rgba(8,14,38,.35);backdrop-filter:blur(8px);
+ transition:.5s}
+.cta:hover{background:rgba(230,200,135,.16);border-color:var(--gold);transform:translateY(-3px);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);z-index:6;color:var(--muted);font-size:.7rem;letter-spacing:.45em;text-indent:.45em;animation:bob 2.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translate(-50%,0);opacity:.5}50%{transform:translate(-50%,9px);opacity:1}}
+
+/* sections */
+section{position:relative;padding:8.5rem 1.5rem}
+.wrap{max-width:900px;margin:0 auto}
+.kicker{font-family:"Cormorant Garamond",serif;letter-spacing:.55em;text-indent:.55em;text-transform:uppercase;color:var(--gold);font-size:.75rem;text-align:center}
+h2{font-weight:600;font-size:clamp(1.8rem,4.6vw,2.6rem);text-align:center;margin:1.1rem 0 .8rem;letter-spacing:.16em}
+.sub{text-align:center;color:var(--muted);font-weight:200;line-height:2;margin-bottom:3rem}
+.letter{background:linear-gradient(180deg,var(--deep),#08122e 55%,#060e26)}
+.letter-grid{display:grid;grid-template-columns:1fr;gap:2rem}
+.letter-photo{border-radius:26px;overflow:hidden;box-shadow:0 50px 110px rgba(0,0,0,.55);position:relative}
+.letter-photo img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.12);will-change:transform}
+.letter-photo figcaption{position:absolute;left:1.4rem;bottom:1.1rem;font-family:"Cormorant Garamond",serif;font-style:italic;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.8);font-size:1.05rem}
+.letter-card{background:linear-gradient(165deg,rgba(255,255,255,.065),rgba(255,255,255,.018));border:1px solid rgba(255,255,255,.1);
+ border-radius:26px;padding:clamp(2.1rem,6vw,3.8rem);backdrop-filter:blur(14px);box-shadow:0 44px 100px rgba(0,0,0,.5);position:relative}
+.letter-card::before{content:"✦";position:absolute;top:-.85rem;left:50%;transform:translateX(-50%);background:#08122e;padding:0 .9rem;color:var(--gold)}
+.letter-card p{line-height:2.3;font-weight:300;color:#dde8ff;margin-bottom:1.5rem;font-size:1.02rem}
+.letter-card p .hl{color:var(--gold)}
+.sign{text-align:right;color:var(--gold);letter-spacing:.22em;margin-top:2.2rem;font-family:"Cormorant Garamond",serif;font-size:1.2rem}
+@media(min-width:860px){.letter-grid{grid-template-columns:.92fr 1.08fr;align-items:stretch}.letter-photo{min-height:100%}}
+
+/* wishes */
+.wishes{background:linear-gradient(180deg,#060e26,#0a183c)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:1.3rem;perspective:1200px}
+.card{position:relative;background:linear-gradient(165deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.11);
+ border-radius:22px;padding:2.2rem 1.7rem;text-align:center;cursor:pointer;transform-style:preserve-3d;overflow:hidden;
+ transition:border-color .5s,box-shadow .5s}
+.card::after{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(230,200,135,.16),transparent 45%);opacity:0;transition:opacity .45s}
+.card:hover{border-color:var(--line);box-shadow:0 34px 70px rgba(0,0,0,.48)}
+.card:hover::after{opacity:1}
+.card .icon{font-size:2.1rem;display:block;margin-bottom:1.1rem;transform:translateZ(38px)}
+.card h3{font-size:1.05rem;letter-spacing:.3em;text-indent:.3em;margin-bottom:1rem;font-weight:600;transform:translateZ(28px)}
+.card p{color:var(--muted);font-weight:300;line-height:2;font-size:.94rem;min-height:5.6em;transform:translateZ(20px)}
+.card .tap{margin-top:1.2rem;font-size:.7rem;letter-spacing:.4em;text-indent:.4em;color:var(--gold)}
+#wishOut{min-height:2.4em;margin-top:2.6rem;text-align:center;color:var(--rose);letter-spacing:.14em;font-weight:300;line-height:2;font-size:1.05rem}
+.spark{position:fixed;z-index:55;pointer-events:none;color:var(--gold);animation:spark 1.15s ease-out forwards}
+@keyframes spark{to{transform:translate(var(--dx),var(--dy)) rotate(160deg) scale(.2);opacity:0}}
+
+/* tree */
+.tree-sec{background:linear-gradient(180deg,#0a183c,var(--deep));text-align:center}
+.tree{position:relative;width:min(360px,82vw);margin:0 auto;filter:drop-shadow(0 34px 60px rgba(0,0,0,.55))}
+.bulb{position:absolute;width:14px;height:14px;border-radius:50%;cursor:pointer;border:none;padding:0;z-index:3;
+ background:radial-gradient(circle at 35% 35%,#fff,var(--c));box-shadow:0 0 16px 5px var(--c);animation:glow 2.2s ease-in-out infinite alternate;transition:transform .3s}
+.bulb:hover{transform:scale(1.45)}
+@keyframes glow{from{filter:brightness(.72)}to{filter:brightness(1.4)}}
+.gifts{display:flex;gap:1rem;justify-content:center;margin-top:2.4rem;flex-wrap:wrap}
+.gift{padding:.8rem 1.7rem;border-radius:99px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);
+ color:var(--ink);font-family:inherit;letter-spacing:.2em;text-indent:.2em;cursor:pointer;transition:.45s;font-size:.88rem}
+.gift:hover{border-color:var(--gold);background:rgba(230,200,135,.13);transform:translateY(-3px)}
+
+footer{padding:6rem 1.5rem 7.5rem;text-align:center;background:var(--deep);position:relative;overflow:hidden}
+footer .big{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:clamp(1.7rem,5vw,2.7rem);line-height:1.5;color:#e3ebff}
+footer p{color:var(--muted);font-weight:200;line-height:2.2;margin-top:1.6rem}
+#musicBtn{position:fixed;right:1.15rem;bottom:1.15rem;z-index:48;width:54px;height:54px;border-radius:50%;border:1px solid var(--line);
+ background:rgba(8,15,40,.7);backdrop-filter:blur(10px);color:var(--gold);font-size:1.25rem;cursor:pointer;transition:.35s}
+#musicBtn:hover{transform:scale(1.1) rotate(8deg)}
+#musicBtn.playing{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(230,200,135,.45)}50%{box-shadow:0 0 0 14px rgba(230,200,135,0)}}
+.reveal{opacity:0}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1}h1 .word>span{transform:none}}
+</style>
+</head>
+<body>
+<div id="loader"><div class="flake">❄</div><p>雪 正 在 落 下</p></div>
+<div class="bar top"></div><div class="bar bottom"></div>
+<div id="progress"></div>
+<canvas id="snow"></canvas><div id="glow"></div>
+<div class="vignette"></div><div class="grain"></div>
+<nav aria-label="章节导航">
+  <a href="#top" data-sec="top" class="on" aria-label="序章"></a>
+  <a href="#letter" data-sec="letter" aria-label="信"></a>
+  <a href="#wishes" data-sec="wishes" aria-label="许愿"></a>
+  <a href="#treeSec" data-sec="treeSec" aria-label="圣诞树"></a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-shade"></div>
+  <div class="hero-inner">
+    <div class="eyebrow reveal">December 25 · A Winter Letter</div>
+    <h1><span class="word"><span>Merry</span></span> <span class="word"><span>Christmas,</span></span><br>
+        <span class="word"><span><em>to You</em></span></span></h1>
+    <div class="zh reveal">圣 诞 快 乐</div>
+    <div class="rule reveal"><span>❄</span></div>
+    <p class="motto reveal">愿这个冬天对你温柔一点。<br>愿你走的每一步，都有光。</p>
+    <a class="cta reveal" href="#letter">读 这 封 信</a>
+  </div>
+  <div class="scroll-hint">向 下 ↓</div>
+</header>
+
+<section class="letter" id="letter">
+  <div class="wrap">
+    <div class="kicker reveal">Chapter One</div>
+    <h2 class="reveal">写给你的信</h2>
+    <p class="sub reveal">窗外没有雪，信里有。</p>
+    <div class="letter-grid">
+      <figure class="letter-photo reveal">
+        <img src="window.webp" alt="雪夜窗边，热可可与一封信" id="windowImg">
+        <figcaption>“ Outside, the snow. Inside, you. ”</figcaption>
+      </figure>
+      <div class="letter-card reveal">
+        <p>亲爱的朋友：</p>
+        <p>听说不下雪，圣诞就少了点氛围。于是我把雪下进了这封信里——月亮、极光、雪村和满城灯火，今晚都为你亮着。</p>
+        <p>这一年辛苦了。那些没人看见的努力、咬牙撑过去的时刻，都算数。愿新的一年，<span class="hl">好运先找到你</span>，烦恼都绕路走。</p>
+        <p>今晚不必赶路，不必想太多。裹好毯子，捧一杯热可可，把日子过得软软的。</p>
+        <p>冬天再冷，也冷不过一颗被惦记的心。<span class="hl">圣诞快乐，我的朋友。</span></p>
+        <div class="sign">— 南 · 圣诞夜</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wishes" id="wishes">
+  <div class="wrap">
+    <div class="kicker reveal">Chapter Two</div>
+    <h2 class="reveal">三张许愿卡</h2>
+    <p class="sub reveal">把手放在卡片上，愿望会发光。点下去，它就出发了。</p>
+    <div class="cards">
+      <div class="card reveal" data-wish="愿你心想事成——想要的，都在路上了。⭐">
+        <span class="icon">⭐</span><h3>心 愿 之 卡</h3>
+        <p>你许下的愿望，星星都听见了。慢慢来，它们正在排队实现。</p>
+        <div class="tap">点 一 下 许 愿</div>
+      </div>
+      <div class="card reveal" data-wish="愿你这个冬天不缺温暖，不缺陪伴，不缺热可可。❄️">
+        <span class="icon">❄️</span><h3>雪 之 愿</h3>
+        <p>雪会落在该落的地方，温暖也是。愿你被这个冬天好好照顾。</p>
+        <div class="tap">点 一 下 许 愿</div>
+      </div>
+      <div class="card reveal" data-wish="愿你每天都更接近自己喜欢的样子——自由，闪亮，被温柔以待。🌙">
+        <span class="icon">🌙</span><h3>自 己 之 愿</h3>
+        <p>月光站在你这边，我也站在你这边。慢慢来，你正在成为你。</p>
+        <div class="tap">点 一 下 许 愿</div>
+      </div>
+    </div>
+    <p id="wishOut" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="tree-sec" id="treeSec">
+  <div class="wrap">
+    <div class="kicker reveal">Chapter Three</div>
+    <h2 class="reveal">点亮这棵树</h2>
+    <p class="sub reveal">每一颗小灯里，都藏着一句写给你的话。</p>
+    <div class="tree reveal" id="tree">
+      <svg viewBox="0 0 340 420" width="100%" aria-hidden="true">
+        <defs><linearGradient id="pine" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#0e2f1f"/><stop offset=".55" stop-color="#175233"/><stop offset="1" stop-color="#0c2819"/>
+        </linearGradient></defs>
+        <path d="M170 18 L236 150 L196 150 L262 262 L214 262 L288 372 L52 372 L126 262 L78 262 L144 150 L104 150 Z" fill="url(#pine)"/>
+        <path d="M60 360 Q170 322 280 360" stroke="rgba(230,200,135,.5)" fill="none" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/>
+        <path d="M92 252 Q170 220 248 252" stroke="rgba(230,200,135,.45)" fill="none" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/>
+        <path d="M122 142 Q170 120 218 142" stroke="rgba(230,200,135,.4)" fill="none" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/>
+        <rect x="152" y="372" width="36" height="34" rx="4" fill="#5b3a24"/>
+        <path d="M170 0 l6 14.5 15.5 1.8 -11.5 10.4 3.2 15.3 -13.2-7.8 -13.2 7.8 3.2-15.3 -11.5-10.4 15.5-1.8 Z" fill="#e6c887"/>
+      </svg>
+    </div>
+    <div class="gifts reveal">
+      <button class="gift" data-gift="🎁 打开礼物：一个不用赶路的夜晚，和一杯永远热着的可可。">拆 一 份 礼 物</button>
+      <button class="gift" data-gift="🎁 打开礼物：一张朋友陪伴券，终身有效，随叫随到。——南">再 拆 一 份</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="big reveal">“ Snow falls, and the world grows quiet —<br>just for you. ”</div>
+  <p class="reveal">圣诞快乐，我的朋友。<br>今晚的雪和月亮，都替我陪着你。——南</p>
+</footer>
+
+<button id="musicBtn" aria-label="播放音乐盒">♪</button>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+// loader + cinematic bars
+window.addEventListener('load',()=>setTimeout(()=>{
+  document.getElementById('loader').classList.add('done');
+  document.body.classList.add('open');
+  gsap.to('h1 .word>span',{y:0,duration:1.35,stagger:.16,ease:'power4.out',delay:.35});
+  gsap.to('.hero .reveal',{opacity:1,y:0,duration:1.2,stagger:.14,ease:'power3.out',delay:.8});
+},650));
+gsap.set('.reveal',{y:38});
+gsap.utils.toArray('section .reveal, footer .reveal').forEach(el=>{
+  gsap.to(el,{opacity:1,y:0,duration:1.15,ease:'power3.out',
+    scrollTrigger:{trigger:el,start:'top 86%'}});
+});
+
+// parallax
+gsap.to('#heroBg',{yPercent:16,scale:1.06,ease:'none',
+  scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+gsap.to('.hero-inner',{y:-90,opacity:.15,ease:'none',
+  scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+gsap.fromTo('#windowImg',{y:-26},{y:26,ease:'none',
+  scrollTrigger:{trigger:'.letter-photo',start:'top bottom',end:'bottom top',scrub:true}});
+
+// progress + nav dots
+const dots=document.querySelectorAll('nav a');
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  document.getElementById('progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  let cur='top';
+  ['top','letter','wishes','treeSec'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el&&el.getBoundingClientRect().top<innerHeight*.45)cur=id;});
+  dots.forEach(d=>d.classList.toggle('on',d.dataset.sec===cur));
+},{passive:true});
+
+// cursor glow
+const glow=document.getElementById('glow');let gx=innerWidth/2,gy=innerHeight/2,tx=gx,ty=gy;
+addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY});
+(function loopGlow(){gx+=(tx-gx)*.07;gy+=(ty-gy)*.07;glow.style.left=gx+'px';glow.style.top=gy+'px';requestAnimationFrame(loopGlow)})();
+
+// snow
+const cv=document.getElementById('snow'),ctx=cv.getContext('2d');let W,H,flakes=[],mx=0;
+function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;
+ flakes=Array.from({length:Math.min(260,W/4.6)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.7+.6,s:Math.random()*.95+.32,ph:Math.random()*6.28,sw:Math.random()*.75+.18}));}
+resize();addEventListener('resize',resize);
+addEventListener('pointermove',e=>{mx=(e.clientX/innerWidth-.5)*2});
+(function draw(t){ctx.clearRect(0,0,W,H);ctx.fillStyle='#fff';
+ for(const f of flakes){f.y+=f.s;f.x+=Math.sin(t/1350+f.ph)*f.sw+mx*.4;
+  if(f.y>H+6){f.y=-6;f.x=Math.random()*W}if(f.x>W+6)f.x=-6;if(f.x<-6)f.x=W+6;
+  ctx.globalAlpha=.3+f.r/3.6;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.29);ctx.fill();}
+ ctx.globalAlpha=1;requestAnimationFrame(draw);})(0);
+
+// typewriter wishes + sparkles
+const out=document.getElementById('wishOut');let typeTimer=null;
+function typeWish(txt){clearInterval(typeTimer);out.textContent='';let i=0;
+ typeTimer=setInterval(()=>{out.textContent=txt.slice(0,++i);if(i>=txt.length)clearInterval(typeTimer)},34);}
+function burst(x,y){for(let i=0;i<16;i++){const s=document.createElement('span');s.className='spark';
+ s.textContent=['✦','❄','·'][i%3];s.style.left=x+'px';s.style.top=y+'px';s.style.fontSize=(10+Math.random()*13)+'px';
+ s.style.setProperty('--dx',(Math.random()*190-95)+'px');s.style.setProperty('--dy',(Math.random()*-150-25)+'px');
+ document.body.appendChild(s);setTimeout(()=>s.remove(),1200);}}
+
+// tilt cards
+document.querySelectorAll('.card').forEach(c=>{
+ c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();
+   const px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+   c.style.setProperty('--mx',(px*100)+'%');c.style.setProperty('--my',(py*100)+'%');
+   gsap.to(c,{rotateY:(px-.5)*13,rotateX:(.5-py)*11,y:-7,duration:.55,ease:'power2.out'});});
+ c.addEventListener('pointerleave',()=>gsap.to(c,{rotateX:0,rotateY:0,y:0,duration:.8,ease:'elastic.out(1,.55)'}));
+ c.addEventListener('click',e=>{typeWish(c.dataset.wish);burst(e.clientX,e.clientY);
+   gsap.fromTo(c,{scale:.97},{scale:1,duration:.65,ease:'elastic.out(1,.45)'});});
+});
+
+// tree bulbs + gifts
+const blessings=['愿你今晚睡个好觉，梦里有雪。','愿你的名字，被温柔地喊很多很多次。','愿热可可永远是热的。',
+'愿你穿上喜欢的衣服时，心里亮亮的。','愿你想要的都如约而至。','愿远方的雪，也为你留一整片。',
+'愿你被这个世界好好对待。','愿我们一直是朋友，很多很多年。','愿明年今日，你比今天更喜欢自己。',
+'愿所有温柔，都绕路来找你。','愿你的梦想，在雪下悄悄发芽。','愿冬天永远站在你这边。','愿你被爱，也敢去爱。'];
+const colors=['#ffd98a','#f0b7c4','#93c5fd','#a7f3d0','#fca5a5','#c4b5fd'];
+const tree=document.getElementById('tree');
+[[50,15],[42,29],[58,31],[36,45],[64,47],[50,43],[30,61],[70,63],[44,65],[58,69],[38,79],[62,81],[50,85]]
+.forEach(([x,y],i)=>{const b=document.createElement('button');b.className='bulb';
+ b.style.left=`calc(${x}% - 7px)`;b.style.top=`calc(${y}% - 7px)`;
+ b.style.setProperty('--c',colors[i%colors.length]);b.style.animationDelay=(i*.22)+'s';
+ b.setAttribute('aria-label','圣诞小灯');
+ b.addEventListener('click',e=>{typeWish('✦ '+blessings[i%blessings.length]);burst(e.clientX,e.clientY);
+   out.scrollIntoView({behavior:'smooth',block:'center'});});
+ tree.appendChild(b);});
+document.querySelectorAll('.gift').forEach(g=>g.addEventListener('click',e=>{
+ typeWish(g.dataset.gift);burst(e.clientX,e.clientY);
+ out.scrollIntoView({behavior:'smooth',block:'center'});}));
+
+// music box
+let audioCtx=null,playing=false,mTimer=null;
+const notes={E:659.25,G:783.99,C:523.25,D:587.33,F:698.46};
+const song=[['E',1],['E',1],['E',2],['E',1],['E',1],['E',2],['E',1],['G',1],['C',1.5],['D',.5],['E',4],
+['F',1],['F',1],['F',1.5],['F',.5],['F',1],['E',1],['E',.5],['E',.5],['E',1],['D',1],['D',1],['E',1],['D',2],['G',2]];
+function playNote(f,t,d){const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+ o.type='sine';o.frequency.value=f;
+ const o2=audioCtx.createOscillator(),g2=audioCtx.createGain();
+ o2.type='sine';o2.frequency.value=f*3;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.15,t+.012);
+ g.gain.exponentialRampToValueAtTime(.0001,t+d);
+ g2.gain.setValueAtTime(.032,t);g2.gain.exponentialRampToValueAtTime(.0001,t+d*.5);
+ o.connect(g).connect(audioCtx.destination);o2.connect(g2).connect(audioCtx.destination);
+ o.start(t);o2.start(t);o.stop(t+d);o2.stop(t+d);}
+function schedule(){if(!playing)return;let t=audioCtx.currentTime+.06;const beat=.34;
+ for(const[n,len]of song){playNote(notes[n],t,beat*len*1.9);t+=beat*len;}
+ mTimer=setTimeout(schedule,(t-audioCtx.currentTime+1.4)*1000);}
+document.getElementById('musicBtn').addEventListener('click',function(){
+ if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+ playing=!playing;this.textContent=playing?'❚❚':'♪';this.classList.toggle('playing',playing);
+ if(playing){audioCtx.resume();schedule();}else clearTimeout(mTimer);});
+</script>
+</body>
+</html>
